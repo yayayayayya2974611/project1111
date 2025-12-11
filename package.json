@@ -1,0 +1,27 @@
+{
+  "name": "tic-tac-toe-game-main",
+  "version": "1.0.0",
+  "description": "A simple and fun **Tic Tac Toe project** built with **HTML, CSS, and JavaScript**.   Play against a friend in this classic **3×3 board game** right in your browser!",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yayayayayya2974611/project1111.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/yayayayayya2974611/project1111/issues"
+  },
+  "homepage": "https://github.com/yayayayayya2974611/project1111#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mysql2": "^3.15.3",
+    "nodemon": "^3.1.11"
+  }
+}

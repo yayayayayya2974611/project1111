@@ -2,15 +2,20 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tic Tac Toe Game</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe Game</title>
 </head>
 
 <body>
     <div class="msg-container hide">
-        <p id="msg"></p>
-        <button id="new-btn">New Game</button>
+
+        <form action="/iii" method="post">
+
+            <input type="hidden" id="msg-input" name="msg" value="">
+            <p id="msg"></p>
+            <button id="new-btn" type="submit">New Game</button>
+        </form>
     </div>
     <main>
         <h1 id="heading">Tic Tac Toe</h1>
@@ -26,179 +31,192 @@
                 <button class="box"></button>
                 <button class="box"></button>
             </div>
-            
+
         </div>
         <button id="reset-btn">Reset Game</button>
+        <form action="/iiii" method="post">
+        <button id="schet" type="submit">Узнать счёт</button>
+        </form>
+        <form action="/iiiii" method="post">
+        <button id="schet" type="submit">Начать счёт заново</button>
+        </form>
     </main>
     <style>
-    * {
-    margin: 0;
-    padding: 0;
-}
+        * {
+            margin: 0;
+            padding: 0;
+        }
 
-body {
-    background-color: #97CC04;
-    text-align: center;
-}
+        body {
+            background-color: #97CC04;
+            text-align: center;
+        }
 
-.container {
-    height: 70vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+        .container {
+            height: 70vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-.game {
-    height: 60vmin;
-    width: 60vmin;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5vmin;
-}
+        .game {
+            height: 60vmin;
+            width: 60vmin;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5vmin;
+        }
 
-.box {
-    height: 18vmin;
-    width: 18vmin;
-    border: none;
-    border-radius: 1rem;
-    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.4);
-    font-size: 8vmin;
-    color: black;
-    background-color: #E8E5DA;
-}
+        .box {
+            height: 18vmin;
+            width: 18vmin;
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 0 1rem rgba(0, 0, 0, 0.4);
+            font-size: 8vmin;
+            color: black;
+            background-color: #E8E5DA;
+        }
 
-#reset-btn {
-    padding: 1rem;
-    font-size: 1.25rem;
-    border: none;
-    border-radius: 1rem;
-    background-color: black;
-    color: white;
-}
+        #reset-btn {
+            padding: 1rem;
+            font-size: 1.25rem;
+            border: none;
+            border-radius: 1rem;
+            background-color: black;
+            color: white;
+        }
+        #schet {
+            padding: 1rem;
+            font-size: 1.25rem;
+            border: none;
+            border-radius: 1rem;
+            background-color: black;
+            color: white;
+        }
 
-#new-btn {
-    padding: 1rem;
-    font-size: 1.25rem;
-    border: none;
-    border-radius: 1rem;
-    background-color: black;
-    color: white;
-}
+        #new-btn {
+            padding: 1rem;
+            font-size: 1.25rem;
+            border: none;
+            border-radius: 1rem;
+            background-color: black;
+            color: white;
+        }
 
-#msg {
-    color: white;
-    background-color: black;
-    padding: 1rem;
-    font-size: 8vmin;
-}
+        #msg {
+            color: white;
+            background-color: black;
+            padding: 1rem;
+            font-size: 8vmin;
+        }
 
-.msg-container {
-    height: 100vmin;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 4rem;
-}
+        .msg-container {
+            height: 100vmin;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 4rem;
+        }
 
-.hide {
-    display: none;
-}
+        .hide {
+            display: none;
+        }
 
-#heading {
-    margin-top: 2rem;
-    padding: 1rem;
-    color: white;
-    background-color: black;
-}
-
-
-
+        #heading {
+            margin-top: 2rem;
+            padding: 1rem;
+            color: white;
+            background-color: black;
+        }
     </style>
     <script>let boxes = document.querySelectorAll(".box");
-let resetBtn = document.querySelector("#reset-btn");
-let newGameBtn = document.querySelector("#new-btn");
-let msgContainer = document.querySelector(".msg-container");
-let msg = document.querySelector("#msg");
-let mainGame = document.querySelector("main");
+        let resetBtn = document.querySelector("#reset-btn");
+        let newGameBtn = document.querySelector("#new-btn");
+        let msgContainer = document.querySelector(".msg-container");
+        let msg = document.querySelector("#msg");
+        let mainGame = document.querySelector("main");
 
-let turnO = true;
+        let turnO = true;
 
-const winPatterns = [
-    [0, 1, 2],
-    [0, 3, 6],
-    [0, 4, 8],
-    [1, 4, 7],
-    [2, 5, 8],
-    [2, 4, 6],
-    [3, 4, 5],
-    [6, 7, 8]
-];
+        const winPatterns = [
+            [0, 1, 2],
+            [0, 3, 6],
+            [0, 4, 8],
+            [1, 4, 7],
+            [2, 5, 8],
+            [2, 4, 6],
+            [3, 4, 5],
+            [6, 7, 8]
+        ];
 
-const checkWinner = () => {
-    for (let pattern of winPatterns) {
-        pos1Val = boxes[pattern[0]].innerText;
-        pos2Val = boxes[pattern[1]].innerText;
-        pos3Val = boxes[pattern[2]].innerText;
-        if (pos1Val != "" && pos2Val != "" && pos3Val != ""){
-            if (pos1Val === pos2Val && pos2Val === pos3Val){
-                showWinner(pos1Val);
+        const checkWinner = () => {
+            for (let pattern of winPatterns) {
+                pos1Val = boxes[pattern[0]].innerText;
+                pos2Val = boxes[pattern[1]].innerText;
+                pos3Val = boxes[pattern[2]].innerText;
+                if (pos1Val != "" && pos2Val != "" && pos3Val != "") {
+                    if (pos1Val === pos2Val && pos2Val === pos3Val) {
+                        showWinner(pos1Val);
+                    }
+                }
             }
         }
-    }
-}
 
-const showWinner = (winner) => {
-    msg.innerText = `Congratulations!, Winner is ${winner}`;
-    msgContainer.classList.remove("hide");
-    mainGame.classList.add("hide");
-    disableBoxes();
-}
+        const showWinner = (winner) => {
+            msg.innerText = `Congratulations!, Winner is ${winner}`;
 
-const disableBoxes = () => {
-    for (let box of boxes){
-        box.disabled = true;
-    }
-}
+            document.getElementById('msg-input').value = winner;
+            msgContainer.classList.remove("hide");
+            mainGame.classList.add("hide");
+            disableBoxes();
+        };
 
-const enableBoxes = () => {
-    for (let box of boxes) {
-        box.disabled = false;
-        box.innerText = "";
-    }
-}
-
-const resetGame = () => {
-    turnO = true;
-    enableBoxes();
-    msgContainer.classList.add("hide");
-}
-
-const newGame = () => {
-    turnO = true;
-    enableBoxes();
-    msgContainer.classList.add("hide");
-    mainGame.classList.remove("hide");
-}
-
-boxes.forEach((box) => {
-    box.addEventListener("click", () => {
-        if(turnO){
-            box.innerText = "O";
-            turnO = false;
-        } else {
-            box.innerText = "X";
-            turnO = true;
+        const disableBoxes = () => {
+            for (let box of boxes) {
+                box.disabled = true;
+            }
         }
-        box.disabled = true;
-        checkWinner();
-    });
-});
 
-newGameBtn.addEventListener("click", newGame);
-resetBtn.addEventListener("click", resetGame);
+        const enableBoxes = () => {
+            for (let box of boxes) {
+                box.disabled = false;
+                box.innerText = "";
+            }
+        }
+
+        const resetGame = () => {
+            turnO = true;
+            enableBoxes();
+            msgContainer.classList.add("hide");
+        }
+
+        const newGame = () => {
+            turnO = true;
+            enableBoxes();
+            msgContainer.classList.add("hide");
+            mainGame.classList.remove("hide");
+        }
+
+        boxes.forEach((box) => {
+            box.addEventListener("click", () => {
+                if (turnO) {
+                    box.innerText = "O";
+                    turnO = false;
+                } else {
+                    box.innerText = "X";
+                    turnO = true;
+                }
+                box.disabled = true;
+                checkWinner();
+            });
+        });
+
+        newGameBtn.addEventListener("click", newGame);
+        resetBtn.addEventListener("click", resetGame);
     </script>
 </body>
 
